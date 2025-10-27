@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Usuarios y Tareas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16 2C8.268 2 2 8.268 2 16s6.268 14 14 14 14-6.268 14-14S23.732 2 16 2zm0 4c2.21 0 4 1.79 4 4s-1.79 4-4 4-4-1.79-4-4 1.79-4 4-4zm0 20c-3.314 0-6.23-1.694-7.938-4.268C8.094 19.522 13.75 18 16 18s7.906 1.522 7.938 3.732C22.23 24.306 19.314 26 16 26z" fill="currentColor"/>
+                    <circle cx="10" cy="10" r="3" fill="currentColor"/>
+                    <circle cx="22" cy="10" r="3" fill="currentColor"/>
+                    <circle cx="10" cy="22" r="3" fill="currentColor"/>
+                    <circle cx="22" cy="22" r="3" fill="currentColor"/>
+                </svg>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#soluciones">Soluciones</a></li>
+                <li><a href="#comunidad">Comunidad</a></li>
+                <li><a href="#recursos">Recursos</a></li>
+                <li><a href="#precios">Precios</a></li>
+                <li><a href="#contactos">Contactos</a></li>
+                <li><a href="#enlace">Enlace</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <button class="btn-session btn-iniciar">Iniciar Sesión</button>
+                <button class="btn-session btn-registrar">Registrarse</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>BIBLIOTECA MUNICIPAL DE ORURO</h1>
+        <p>LIBROS PARA NIÑOS</p>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Forms Section -->
+        <div class="forms-section">
+            <!-- Usuarios Form -->
+            <div class="form-card">
+                <h2>Usuarios</h2>
+                <form id="usuariosForm">
+                    <div class="form-group">
+                        <label for="userName">Nombre</label>
+                        <input type="text" id="userName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="userDesc">Descripción</label>
+                        <input type="text" id="userDesc" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="resetUserForm()">Agregar</button>
+                        <button type="submit" class="btn btn-delete">Borrar</button>
+                    </div>
+                </form>
+                <button class="btn btn-save" onclick="saveUser()">GUARDAR</button>
+
+                <div class="data-display">
+                    <table class="data-table" id="usersTable">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Descripción</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tareas Form -->
+            <div class="form-card">
+                <h2>Tareas</h2>
+                <form id="tareasForm">
+                    <div class="form-group">
+                        <label for="taskTitle">Título</label>
+                        <input type="text" id="taskTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskDesc">Descripción</label>
+                        <input type="text" id="taskDesc" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskUser">Usuario</label>
+                        <select id="taskUser" required>
+                            <option value="">Seleccionar usuario</option>
+                        </select>
+                    </div>
+                </form>
+                <button class="btn btn-save" onclick="saveTask()">AGREGAR</button>
+
+                <div class="data-display">
+                    <table class="data-table" id="tasksTable">
+                        <thead>
+                            <tr>
+                                <th>Título</th>
+                                <th>Descripción</th>
+                                <th>Usuario</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pricing Section -->
+        <div class="pricing-tabs">
+            <button class="active">Mensual</button>
+            <button>Anual</button>
+            <button>Ninguno</button>
+        </div>
+
+        <div class="pricing-cards">
+            <div class="pricing-card">
+                <h3>Titulo</h3>
+                <div class="price">Bs<strong>50</strong> <span>/mo</span></div>
+                <ul class="price-features">
+                    <li>• List item</li>
+                    <li>• List item</li>
+                    <li>• List item</li>
+                    <li>• List item</li>
+                    <li>• List item</li>
+                </ul>
+                <button class="btn btn-primary">Button</button>
+            </div>
+
+            <div class="pricing-card featured">
+                <h3>Titulo</h3>
+                <div class="price">Bs<strong>50</strong> <span>/mo</span></div>
+                <ul class="price-features">
+                    <li>Item 1</li>
+                    <li>Item 2</li>
+                    <li>Item 3</li>
+                    <li>Item 4</li>
+                    <li>Item 5</li>
+                </ul>
+                <button class="btn btn-primary">Boton</button>
+            </div>
+
+            <div class="pricing-card">
+                <h3>Titulo</h3>
+                <div class="price">Bs<strong>50</strong> <span>/mo</span></div>
+                <ul class="price-features">
+                    <li>Item 1</li>
+                    <li>Item 2</li>
+                    <li>Item 3</li>
+                    <li>Item 4</li>
+                    <li>Item 5</li>
+                </ul>
+                <button class="btn btn-primary">Boton</button>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="faq-section">
+            <h2>Heading</h2>
+            <p>Subheading</p>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Title</span>
+                    <span>∧</span>
+                </div>
+                <div class="faq-answer">
+                    Answer the frequently asked question in a simple sentence, a longish paragraph, or even in a list.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Title</span>
+                    <span>∨</span>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Title</span>
+                    <span>∨</span>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Title</span>
+                    <span>∨</span>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Title</span>
+                    <span>∨</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16 2C8.268 2 2 8.268 2 16s6.268 14 14 14 14-6.268 14-14S23.732 2 16 2zm0 4c2.21 0 4 1.79 4 4s-1.79 4-4 4-4-1.79-4-4 1.79-4 4-4zm0 20c-3.314 0-6.23-1.694-7.938-4.268C8.094 19.522 13.75 18 16 18s7.906 1.522 7.938 3.732C22.23 24.306 19.314 26 16 26z" fill="currentColor"/>
+                        <circle cx="10" cy="10" r="3" fill="currentColor"/>
+                        <circle cx="22" cy="10" r="3" fill="currentColor"/>
+                        <circle cx="10" cy="22" r="3" fill="currentColor"/>
+                        <circle cx="22" cy="22" r="3" fill="currentColor"/>
+                    </svg>
+                </div>
+                <div class="social-links">
+                    <a href="#">𝕏</a>
+                    <a href="#">📷</a>
+                    <a href="#">▶</a>
+                    <a href="#">in</a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h3>Use cases</h3>
+                <ul>
+                    <li><a href="#">UI design</a></li>
+                    <li><a href="#">UX design</a></li>
+                    <li><a href="#">Wireframing</a></li>
+                    <li><a href="#">Diagramming</a></li>
+                    <li><a href="#">Brainstorming</a></li>
+                    <li><a href="#">Online whiteboard</a></li>
+                    <li><a href="#">Team collaboration</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Explore</h3>
+                <ul>
+                    <li><a href="#">Design</a></li>
+                    <li><a href="#">Prototyping</a></li>
+                    <li><a href="#">Development features</a></li>
+                    <li><a href="#">Design systems</a></li>
+                    <li><a href="#">Collaboration features</a></li>
+                    <li><a href="#">Design process</a></li>
+                    <li><a href="#">FigJam</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Best practices</a></li>
+                    <li><a href="#">Colors</a></li>
+                    <li><a href="#">Color wheel</a></li>
+                    <li><a href="#">Support</a></li>
+                    <li><a href="#">Developers</a></li>
+                    <li><a href="#">Resource library</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
